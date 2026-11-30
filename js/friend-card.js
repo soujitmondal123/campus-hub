@@ -23,3 +23,36 @@
 
 // Write your code below this line
 
+
+const friendBtn = document.querySelector("#friendBtn");
+const friendStatus = document.querySelector("#friendStatus");
+
+let isFriend = false;
+let requestTimer;
+
+friendBtn.addEventListener("click", function () {
+    isFriend = !isFriend;
+
+    clearTimeout(requestTimer);
+
+    if (isFriend) {
+        friendBtn.textContent = "Remove Friend";
+        friendBtn.classList.add("added");
+
+        friendStatus.classList.add("friends");
+        friendStatus.textContent = "Friend request sent!";
+
+        requestTimer = setTimeout(function () {
+            if (isFriend) {
+                friendStatus.textContent = "Friends";
+            }
+        }, 2000);
+
+    } else {
+        friendStatus.textContent = "Stranger";
+        friendStatus.classList.remove("friends");
+
+        friendBtn.textContent = "Add Friend";
+        friendBtn.classList.remove("added");
+    }
+});
