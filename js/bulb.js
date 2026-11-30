@@ -23,3 +23,29 @@
 
 // Write your code below this line
 
+// Issue #1: Light bulb switch
+
+const bulb = document.getElementById("bulb");
+const bulbBtn = document.getElementById("bulbBtn");
+
+let isOn = false;
+
+bulbBtn.addEventListener("click", () => {
+    if (isOn === false) {
+        isOn = true;
+    } else {
+        isOn = false;
+    }
+
+    if (isOn) {
+        bulb.src = "assets/bulb-on.svg";
+        bulb.alt = "Light bulb is on";
+        bulbBtn.textContent = "Turn Off";
+        bulb.classList.add("on");
+    } else {
+        bulb.src = "assets/bulb-off.svg";
+        bulb.alt = "Light bulb is off";
+        bulbBtn.textContent = "Turn On";
+        bulb.classList.remove("on");
+    }
+});
