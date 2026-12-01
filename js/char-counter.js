@@ -22,3 +22,28 @@
 
 // Write your code below this line
 
+// Select HTML elements
+const feedback = document.querySelector("#feedback");
+const charCount = document.querySelector("#charCount");
+const counter = document.querySelector("#card-feedback .counter");
+
+// Listen for typing
+feedback.addEventListener("input", function () {
+
+    // Count characters
+    const count = feedback.value.length;
+
+    // Display character count
+    charCount.textContent = count;
+
+    // Add or remove limit class
+    if (count >= 130) {
+        counter.classList.add("limit");
+    } else {
+        counter.classList.remove("limit");
+    }
+
+});
+
+
+
