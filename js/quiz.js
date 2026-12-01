@@ -47,5 +47,87 @@ const questions = [
   },
 ];
 
-// Write your code below this line
+let index = 0;
+let score = 0;
+
+const quizQuestion = document.getElementById("quizQuestion")
+const quizProgress = document.getElementById("quizProgress")
+const quizNext = document.getElementById("quizNext")
+const quizScore = document.getElementById("quizScore")
+const options = document.querySelectorAll("#quizOptions .option")
+
+function showQuestion(){
+  const q = questions[index]
+  quizQuestion.textContent = q.question
+  quizProgress.textContent = `Question ${index+1} of ${questions.length}`
+
+  options.forEach((btn,i)=> {
+    btn.textContent = q.options[i]
+    btn.classList.remove('wrong','correct')
+    btn.disabled = false
+  })
+
+  quizNext.disabled = true
+}
+
+options.forEach((btn,i)=>{
+  btn.addEventListener("click",()=>{
+    const correctAnswer = questions[index].answer
+    if ( i === correctAnswer){
+      btn.classList.add('correct')
+      score++
+    }
+    else{
+      btn.classList.add('wrong')
+      options[correctAnswer].classList.add('correct')
+    }
+
+    options.forEach((b)=>{
+      b.disabled = true;
+
+    })
+    quizNext.disabled = false;
+  })
+})
+
+
+quizNext.addEventListener('click',()=>{
+  if (quizNext.textContent === 'Restart'){
+    restart()
+    return
+  }
+  index++
+  if (index < questions.length){
+    showQuestion()
+  }
+  else{
+    finish();
+  }
+})
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+}
+
+function finish(){
+  quizQuestion.textContent = 'Quiz Completed'
+  quizScore.textContent =`You Scored ${score} / ${questions.length}`
+  quizNext.textContent = 'Restart'
+  quizNext.disabled = false
+}
+
+function restart() {
+  index = 0;
+  score = 0;
+  quizScore.textContent = "";
+  quizNext.textContent = "Next";
+  shuffle(questions)
+  showQuestion();
+}
+
+shuffle(questions);
+showQuestion();
 
