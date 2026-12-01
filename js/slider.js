@@ -30,4 +30,58 @@ const slides = [
 ];
 
 // Write your code below this line
+// So what I understand is , when I click on Next , That button is not working as well as PREV
+
+// 1st we have to access the btns
+const prevBtn = document.querySelector("#prevBtn")
+const nextBtn = document.querySelector("#nextBtn")
+
+// 2nd take var for traverse to slide array
+let curr = 0;
+
+// 3rd make function for get the value of slides img , alt , caption and number
+
+function showSlide(){
+  const slideImage = document.getElementById("slideImage");
+  const slideAlt = document.getElementById("slideCaption");
+  const slideNum = document.querySelector("#slideNumber");
+
+  slideImage.src = slides[curr].src;
+  slideImage.alt = slides[curr].caption
+  slideAlt.textContent = slides[curr].caption
+  slideNum.textContent = `${curr+1} / ${slides.length}`
+}
+
+// 4th lets fix the next button , for it when we tap it , img-alt-caption and number should be change
+
+nextBtn.addEventListener("click" , () => {
+  curr = curr + 1
+
+  if(curr >= slides.length){
+    curr = 0;
+  }
+
+  showSlide()
+})
+
+// 5th same as for prev btn but everything will be opposite
+
+prevBtn.addEventListener("click" , () => {
+  curr = curr - 1
+
+  if(curr < 0){
+    curr = slides.length - 1;
+  }
+  showSlide()
+})
+
+//6th lets move it to make autoplay
+
+setInterval (()=>{
+  curr++;
+  if (curr>=slides.length){
+    curr = 0
+  }
+  showSlide()
+},3000)
 
